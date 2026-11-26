@@ -1,0 +1,152 @@
+/**
+ * ============================================================================
+ * PROYECTO: LABORATORIO DE VISIÓN POR COMPUTADORA PARA IoT (CV-GESTURE-LAB)
+ * ARCHIVO: css/styles.css
+ * AUTOR: Emanuel González Mayorga · 2026
+ * DESCRIPCIÓN: Estilos visuales modernos, tema oscuro IoT, HUD de landmarks,
+ *              consola acotada y efectos de pulso para paradas de emergencia.
+ * ============================================================================
+ */
+
+:root {
+  --iot-cyan: #00e5ff;
+  --iot-orange: #ff9100;
+  --iot-green: #00ff66;
+  --iot-red: #ff334b;
+  --iot-dark-card: #111622;
+  --iot-border-card: #222c3d;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #080b11 !important;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* Tarjetas con efecto vidrio oscuro y bordes sutiles */
+.cv-card {
+  background-color: var(--iot-dark-card);
+  border-color: var(--iot-border-card) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cv-card:hover {
+  border-color: #334155 !important;
+}
+
+/* Escenario de video y Canvas superpuesto */
+.video-stage {
+  min-height: 280px;
+  max-height: 480px;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .video-stage {
+    min-height: 380px;
+    max-height: 460px;
+  }
+}
+
+#camera-stream {
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+}
+
+#canvas-overlay {
+  pointer-events: none;
+  z-index: 10;
+}
+
+#camera-placeholder {
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Indicadores de estado de red (Puntos brillantes) */
+.status-indicator {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* Consola telemétrica acotada */
+.console-box {
+  background-color: #05070a !important;
+  border-color: #1a2230 !important;
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+
+.console-box::-webkit-scrollbar {
+  width: 5px;
+}
+
+.console-box::-webkit-scrollbar-thumb {
+  background-color: #2a374a;
+  border-radius: 4px;
+}
+
+.console-entry {
+  padding: 1px 0;
+  word-break: break-word;
+}
+
+.entry-info {
+  color: #94a3b8;
+}
+
+.entry-success {
+  color: #4ade80;
+}
+
+.entry-warning {
+  color: #fbbf24;
+}
+
+.entry-error,
+.entry-danger {
+  color: #f87171;
+  font-weight: bold;
+}
+
+/* Animación de pulso para emergencia */
+@keyframes emergency-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 51, 75, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(255, 51, 75, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 51, 75, 0);
+  }
+}
+
+.animate-pulse {
+  animation: emergency-pulse 1.2s infinite;
+}
+
+/* Tabla de gestos */
+.table-responsive::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background-color: #2a374a;
+  border-radius: 4px;
+}
+
+/* Enlaces al pie */
+.hover-light:hover {
+  color: #ffffff !important;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio de Visión por Computadora para IoT con MediaPipe HandLandmarker, REST y WebSocket.">
+  <meta name="author" content="Emanuel González Mayorga">
+  <title>Laboratorio CV — Visión por Computadora para IoT</title>
+  
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Estilos Personalizados del Laboratorio CV -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-black text-light d-flex flex-column min-vh-100">
+
+  <!-- CABECERA SUPERIOR Y TELEMETRÍA DE RED -->
+  <header class="border-bottom border-secondary bg-dark bg-opacity-75 py-2 px-3 sticky-top shadow-sm">
+    <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap gap-2">
+      
+      <!-- Título de la Aplicación -->
+      <div class="d-flex align-items-center gap-2">
+        <img src="./favicon.svg" alt="Logo CV" width="30" height="30" class="d-inline-block">
+        <div>
+          <h1 class="h6 mb-0 fw-bold tracking-wider text-uppercase text-light">Laboratorio CV · Control por Gestos</h1>
+          <small class="text-secondary font-monospace" style="font-size: 0.7rem;">MediaPipe Tasks Vision · AWS EC2 · Excavadora #1</small>
+        </div>
+      </div>
+
+      <!-- Indicadores de Conexión en Tiempo Real -->
+      <div class="d-flex align-items-center gap-3 font-monospace small">
+        <div class="d-flex align-items-center gap-1" title="Servidor FastAPI en AWS EC2">
+          <span class="status-indicator bg-warning" id="dot-api"></span>
+          <span class="text-secondary">API:</span>
+          <span id="lbl-api" class="text-light">Comprobando</span>
+        </div>
+        <div class="d-flex align-items-center gap-1" title="Canal WebSocket de Telemetría">
+          <span class="status-indicator bg-secondary" id="dot-wss"></span>
+          <span class="text-secondary">WSS:</span>
+          <span id="lbl-wss" class="text-light">Desconectado</span>
+        </div>
+        <div class="d-flex align-items-center gap-1" title="Diagnóstico de Amazon RDS MySQL">
+          <span class="status-indicator bg-secondary" id="dot-rds"></span>
+          <span class="text-secondary">RDS:</span>
+          <span id="lbl-rds" class="text-light">Sin verificar</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container-fluid flex-grow-1 py-3 px-3">
+    <div class="row g-3 justify-content-center">
+
+      <!-- COLUMNA IZQUIERDA: FEED DE CÁMARA Y SUPERPOSICIÓN CANVAS -->
+      <div class="col-12 col-xl-7 col-lg-7">
+        <div class="cv-card p-3 rounded-4 border border-secondary shadow-lg h-100 d-flex flex-column justify-content-between">
+          
+          <!-- Encabezado de la Cámara -->
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-primary text-uppercase font-monospace" style="font-size: 0.72rem;">
+                <i class="bi bi-camera-video-fill me-1"></i> Cámara Local
+              </span>
+              <span id="badge-mode-status" class="badge bg-info text-dark px-2 py-1">MODO: SIMULACIÓN LOCAL</span>
+              <span id="badge-armed-status" class="badge bg-secondary px-2 py-1">DESARMADO (SEGURO)</span>
+            </div>
+
+            <!-- Checkbox de Cámara Espejo -->
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" id="chk-mirror-camera" checked>
+              <label class="form-check-label small text-secondary" for="chk-mirror-camera">Vista Espejo</label>
+            </div>
+          </div>
+
+          <!-- Escenario de Video y Canvas Superpuesto (Proporción 4:3 / 16:9 Adaptable) -->
+          <div class="video-stage position-relative rounded-4 overflow-hidden border border-secondary bg-black shadow-inner my-auto">
+            <video id="camera-stream" playsinline autoplay muted class="w-100 h-100 object-fit-cover"></video>
+            <canvas id="canvas-overlay" class="position-absolute top-0 start-0 w-100 h-100 pointer-events-none"></canvas>
+            
+            <!-- Mensaje de inicio sobre el canvas cuando la cámara está apagada -->
+            <div id="camera-placeholder" class="position-absolute top-50 start-50 translate-middle text-center p-3">
+              <i class="bi bi-webcam text-secondary display-3 d-block mb-2"></i>
+              <p class="small text-secondary mb-0">Presiona <strong>Iniciar Cámara</strong> para activar el seguimiento de manos.</p>
+              <small class="text-secondary opacity-75 d-block mt-1">El video no se graba ni se transmite a internet.</small>
+            </div>
+          </div>
+
+          <!-- Barra de Control de Cámara, Armado y Calibración -->
+          <div class="d-flex flex-wrap gap-2 mt-3 justify-content-between align-items-center">
+            <div class="d-flex gap-2 flex-wrap">
+              <button id="btn-start-camera" class="btn btn-primary px-3 py-2 fw-bold" type="button">
+                <i class="bi bi-play-circle-fill me-1"></i> Iniciar Cámara
+              </button>
+              <button id="btn-stop-camera" class="btn btn-outline-danger px-3 py-2 fw-semibold d-none" type="button">
+                <i class="bi bi-stop-circle-fill me-1"></i> Cerrar Cámara
+              </button>
+              <button id="btn-calibrate" class="btn btn-outline-secondary px-3 py-2 fw-semibold" type="button" title="Establecer posición actual como centro neutral">
+                <i class="bi bi-crosshair me-1"></i> Calibrar Centro
+              </button>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+              <button id="btn-toggle-mode" class="btn btn-outline-info px-3 py-2 fw-semibold" type="button">
+                <i class="bi bi-laptop me-1"></i> Modo: Simulación Local
+              </button>
+              <button id="btn-toggle-arm" class="btn btn-outline-warning px-3 py-2 fw-bold" type="button">
+                <i class="bi bi-shield-check me-1"></i> Armar (Habilitar Envío)
+              </button>
+            </div>
+          </div>
+
+          <!-- Botón de Parada de Emergencia Absoluta -->
+          <div class="mt-3">
+            <button id="btn-stop-emergency" class="btn btn-danger w-100 py-3 fw-bold fs-5 text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" type="button">
+              <i class="bi bi-octagon-fill"></i>
+              <span>DETENER VEHÍCULO (STOP PRIORITARIO)</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: HUD TELEMÉTRICO, GUÍA DE GESTOS Y CONSOLA -->
+      <div class="col-12 col-xl-5 col-lg-5">
+        <div class="d-flex flex-column gap-3 h-100">
+
+          <!-- PANEL DE ESTADO TELEMÉTRICO DEL GESTO -->
+          <div class="cv-card p-3 rounded-4 border border-secondary shadow">
+            <h2 class="h6 text-uppercase tracking-wider text-secondary mb-3 d-flex align-items-center gap-2">
+              <i class="bi bi-activity text-info"></i> Estado Telemétrico del Gesto
+            </h2>
+
+            <div class="row g-2 text-center">
+              <!-- Gesto Detectado -->
+              <div class="col-6">
+                <div class="p-2 rounded-3 bg-dark border border-secondary h-100">
+                  <small class="text-secondary d-block mb-1">GESTO DETECTADO</small>
+                  <span id="hud-gesture-name" class="badge fs-5 px-3 py-1 bg-secondary">NEUTRAL</span>
+                </div>
+              </div>
+
+              <!-- Puntaje Heurístico -->
+              <div class="col-6">
+                <div class="p-2 rounded-3 bg-dark border border-secondary h-100">
+                  <small class="text-secondary d-block mb-1">CONFIANZA DEL GESTO</small>
+                  <span id="hud-gesture-score" class="badge fs-6 px-2 py-1 bg-dark text-info border border-info font-monospace">Heurística: 100%</span>
+                </div>
+              </div>
+
+              <!-- Comando Solicitado -->
+              <div class="col-6">
+                <div class="p-2 rounded-3 bg-dark border border-secondary h-100">
+                  <small class="text-secondary d-block mb-1">COMANDO SOLICITADO</small>
+                  <span id="hud-command-req" class="fw-bold font-monospace text-warning">NEUTRAL --</span>
+                </div>
+              </div>
+
+              <!-- Aceptación HTTP REST -->
+              <div class="col-6">
+                <div class="p-2 rounded-3 bg-dark border border-secondary h-100">
+                  <small class="text-secondary d-block mb-1">ACEPTACIÓN HTTP REST</small>
+                  <span id="hud-http-accept" class="badge bg-secondary font-monospace">Simulación local</span>
+                </div>
+              </div>
+
+              <!-- Último Evento WSS -->
+              <div class="col-12">
+                <div class="p-2 rounded-3 bg-dark border border-secondary text-start font-monospace small">
+                  <span class="text-secondary d-block" style="font-size: 0.7rem;">ÚLTIMO EVENTO RECIBIDO (WSS):</span>
+                  <span id="hud-wss-last-event" class="text-info text-truncate d-block">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GUÍA RÁPIDA DE GESTOS AUTORIZADOS -->
+          <div class="cv-card p-3 rounded-4 border border-secondary shadow flex-grow-1">
+            <h2 class="h6 text-uppercase tracking-wider text-secondary mb-2 d-flex align-items-center gap-2">
+              <i class="bi bi-hand-index-thumb text-warning"></i> Catálogo de Gestos Biomecánicos
+            </h2>
+
+            <div class="table-responsive" style="max-height: 190px; overflow-y: auto;">
+              <table class="table table-dark table-sm table-borderless font-monospace align-middle mb-0" style="font-size: 0.75rem;">
+                <thead>
+                  <tr class="text-secondary border-bottom border-secondary">
+                    <th>Mano</th>
+                    <th>Gesto Físico</th>
+                    <th>Comando</th>
+                    <th>ID</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-info"><i class="bi bi-arrow-left-circle me-1"></i>Izq</td>
+                    <td>Inclinación Arriba</td>
+                    <td><span class="badge bg-primary">AVANZAR</span></td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td class="text-info"><i class="bi bi-arrow-left-circle me-1"></i>Izq</td>
+                    <td>Inclinación Abajo</td>
+                    <td><span class="badge bg-primary">RETROCEDER</span></td>
+                    <td>2</td>
+                  </tr>
+                  <tr>
+                    <td class="text-info"><i class="bi bi-arrow-left-circle me-1"></i>Izq</td>
+                    <td>Inclinación Izquierda</td>
+                    <td><span class="badge bg-primary">GIRAR_IZQ</span></td>
+                    <td>3</td>
+                  </tr>
+                  <tr>
+                    <td class="text-info"><i class="bi bi-arrow-left-circle me-1"></i>Izq</td>
+                    <td>Inclinación Derecha</td>
+                    <td><span class="badge bg-primary">GIRAR_DER</span></td>
+                    <td>4</td>
+                  </tr>
+                  <tr>
+                    <td class="text-warning"><i class="bi bi-arrow-right-circle me-1"></i>Der</td>
+                    <td>Índice Arriba</td>
+                    <td><span class="badge bg-warning text-dark">SUBIR_BRAZO</span></td>
+                    <td>5</td>
+                  </tr>
+                  <tr>
+                    <td class="text-warning"><i class="bi bi-arrow-right-circle me-1"></i>Der</td>
+                    <td>Índice Abajo</td>
+                    <td><span class="badge bg-warning text-dark">BAJAR_BRAZO</span></td>
+                    <td>6</td>
+                  </tr>
+                  <tr>
+                    <td class="text-warning"><i class="bi bi-arrow-right-circle me-1"></i>Der</td>
+                    <td>Pinza Pulgar-Índice</td>
+                    <td><span class="badge bg-warning text-dark">GIRO_CARRO_IZQ</span></td>
+                    <td>7</td>
+                  </tr>
+                  <tr>
+                    <td class="text-warning"><i class="bi bi-arrow-right-circle me-1"></i>Der</td>
+                    <td>Meñique Extendido</td>
+                    <td><span class="badge bg-warning text-dark">GIRO_CARRO_DER</span></td>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <td class="text-warning"><i class="bi bi-arrow-right-circle me-1"></i>Der</td>
+                    <td>Signo de Victoria (V)</td>
+                    <td><span class="badge bg-info text-dark">LUCES</span></td>
+                    <td>25</td>
+                  </tr>
+                  <tr>
+                    <td class="text-warning"><i class="bi bi-arrow-right-circle me-1"></i>Der</td>
+                    <td>Pulgar Arriba</td>
+                    <td><span class="badge bg-info text-dark">SONIDO</span></td>
+                    <td>26</td>
+                  </tr>
+                  <tr class="table-danger">
+                    <td class="text-danger fw-bold"><i class="bi bi-exclamation-octagon me-1"></i>Ambas</td>
+                    <td class="fw-bold">Cualquier Puño Cerrado</td>
+                    <td><span class="badge bg-danger">DETENER</span></td>
+                    <td class="fw-bold">9</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CONSOLA DE TELEMETRÍA ACOTADA -->
+          <div class="cv-card p-3 rounded-4 border border-secondary shadow">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h2 class="h6 text-uppercase tracking-wider text-secondary mb-0 d-flex align-items-center gap-1">
+                <i class="bi bi-terminal text-success"></i> Consola de Auditoría en Tiempo Real
+              </h2>
+              <small class="text-secondary font-monospace" style="font-size: 0.68rem;">Acotada a 60 eventos</small>
+            </div>
+            
+            <div id="console-logs" class="console-box p-2 rounded-3 bg-black border border-secondary font-monospace" style="height: 140px; overflow-y: auto;">
+              <!-- Los eventos con marca de tiempo se inyectan dinámicamente -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA Y CRÉDITOS -->
+  <footer class="border-top border-secondary bg-dark bg-opacity-75 py-2 px-3 text-center text-secondary small">
+    <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <span>Desarrollado por <strong>Emanuel González Mayorga</strong> · 2026</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="https://vehiculo-iot-excavadora.duckdns.org/docs" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none hover-light">
+          <i class="bi bi-file-earmark-code me-1"></i> Swagger OpenAPI
+        </a>
+        <span>·</span>
+        <span>Modo Laboratorio Autónomo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Módulo Principal ES6+ -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "vehiculo-iot-cv",
+  "version": "1.0.0",
+  "description": "Laboratorio Web de Visión por Computadora con MediaPipe Tasks Vision e IoT para Excavadora",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-node.js",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "mediapipe",
+    "hand-tracking",
+    "iot",
+    "fastapi",
+    "computer-vision",
+    "robotics"
+  ],
+  "author": "Emanuel González Mayorga · 2026",
+  "license": "MIT"
+}
