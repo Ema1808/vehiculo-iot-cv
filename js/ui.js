@@ -190,6 +190,16 @@ export class UIManager {
         this.badgeMode.className = "badge bg-success px-2 py-1";
       }
     }
+
+    // Resaltar en tiempo real la fila del gesto detectado en el catálogo
+    const activeCmdId = state.commandId != null ? String(state.commandId) : null;
+    document.querySelectorAll(".gesture-catalog-row").forEach(row => {
+      if (activeCmdId && row.dataset.commandId === activeCmdId) {
+        row.classList.add("table-active-gesture");
+      } else {
+        row.classList.remove("table-active-gesture");
+      }
+    });
   }
 
   setHttpState(status, message = "") {
