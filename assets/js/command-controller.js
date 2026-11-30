@@ -65,15 +65,15 @@ export class CommandController {
     const rawCommand = gestureResult ? gestureResult.commandName : "NEUTRAL";
     const commandId = gestureResult ? gestureResult.commandId : null;
 
-    // Si hay una detección activa válida, actualizamos la marca de tiempo de visión
-    if (gestureResult && gestureResult.sourceHand !== "NINGUNA") {
+    // Si hay una detección activa válida o hay manos presentes en el encuadre
+    if (gestureResult && (gestureResult.sourceHand !== "NINGUNA" || gestureResult.hasHands)) {
       this.lastHandSeenTime = now;
     }
 
-    // 1. WATCHDOG DE PÉRDIDA DE SEGUIMIENTO (Pérdida > 200 ms)
+    // 1. WATCHDOG DE PÉRDIDA DE SEGUIMIENTO (Pérdida prolongada sin manos)
     if (now - this.lastHandSeenTime > this.watchdogMs) {
       if (this.currentActiveCommand !== "NEUTRAL" && this.currentActiveCommand !== "DETENER") {
-        this.triggerEmergencyStop("WATCHDOG_PERDIDA_MANOS_200MS");
+        this.triggerEmergencyStop("WATCHDOG_PERDIDA_MANOS");
       }
       return;
     }
@@ -209,16 +209,14 @@ export class CommandController {
   _bindVisibilityWatchdog() {
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        this.isArmed = false;
-        this.triggerEmergencyStop("PAGINA_OCULTA_O_EN_SEGUNDO_PLANO");
+        if (this.currentActiveCommand !== "NEUTRAL" && this.currentActiveCommand !== "DETENER") {
+          this.triggerEmergencyStop("PAGINA_MINIMIZADA_O_OCULTA");
+        }
       }
     });
 
-    window.addEventListener("blur", () => {
-      if (this.isArmed) {
-        this.triggerEmergencyStop("VENTANA_PERDIO_FOCO");
-      }
-    });
+    // NOTA: Se omite window.blur para permitir pruebas fluidas en pantalla dividida
+    // (ej. Chrome al lado de Thunder Client / VS Code) sin enviar paradas accidentales.
   }
 
   _notifyStateChange(state) {

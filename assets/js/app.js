@@ -182,6 +182,9 @@ class App {
 
         // 1. Clasificación geométrica pura
         const gestureResult = this.gestureEngine.processFrame(handsData, this.cameraManager.isMirrored);
+        if (gestureResult) {
+          gestureResult.hasHands = true;
+        }
 
         // 2. Dibujado de landmarks en Canvas
         this.ui.drawHands(handsData, this.cameraManager.isMirrored);

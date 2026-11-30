@@ -68,7 +68,7 @@ export const CONFIG = {
   GESTURES: {
     // Umbrales temporales (ms)
     DEBOUNCE_STABLE_MS: 250,       // Tiempo para confirmar gesto estable
-    WATCHDOG_LOSS_MS: 200,         // Tiempo sin detección para activar STOP automático
+    WATCHDOG_LOSS_MS: 750,         // Tiempo sin detección (750 ms) para activar STOP automático sin falsos disparos
     SEND_INTERVAL_MIN_MS: 300,     // Límite de tasa para no saturar HTTP REST
 
     // Umbrales angulares (Radianes y Escalas normalizadas)
