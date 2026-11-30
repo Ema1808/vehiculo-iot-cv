@@ -86,14 +86,10 @@ export class UIManager {
       const { landmarks, handednessCategory } = hand;
       if (!landmarks) return;
 
-      // Determinación de lateralidad física según modo espejo
-      let physicalRole = handednessCategory;
-      if (isMirrored) {
-        physicalRole = handednessCategory === "Left" ? "Right" : "Left";
-      }
-
+      // Determinación de lateralidad física según detección de MediaPipe
+      const physicalRole = handednessCategory;
       const isLeft = physicalRole === "Left";
-      const handColor = isLeft ? "#00e5ff" : "#ff9100"; // Cyan para Orugas / Naranja para Brazo
+      const handColor = isLeft ? "#ff9100" : "#00e5ff"; // Naranja para Brazo (Izq) / Cyan para Orugas (Der)
       const tipColor = "#00ff66";
 
       // Coordenada transformada para modo espejo
@@ -136,7 +132,7 @@ export class UIManager {
 
       this.ctx.font = "bold 12px monospace";
       this.ctx.fillStyle = "#000000";
-      const labelText = isLeft ? "IZQ (Orugas)" : "DER (Brazo/Carro)";
+      const labelText = isLeft ? "IZQ (Brazo/Carro)" : "DER (Orugas)";
       const textWidth = this.ctx.measureText(labelText).width;
 
       this.ctx.fillRect(wx - textWidth / 2 - 4, wy + 10, textWidth + 8, 18);

@@ -329,12 +329,8 @@ export class GestureEngine {
         const { landmarks, handednessCategory } = handData;
         if (!landmarks || landmarks.length < 21) return;
 
-        // Corrección de lateralidad si la cámara está en modo espejo (selfie)
-        // En modo espejo, lo que MediaPipe ve a su derecha es la mano izquierda del usuario físico
-        let physicalRole = handednessCategory;
-        if (isMirrored) {
-          physicalRole = handednessCategory === "Left" ? "Right" : "Left";
-        }
+        // Lateralidad anatómica reportada por MediaPipe
+        const physicalRole = handednessCategory;
 
         const metrics = this.extractHandMetrics(landmarks);
 
