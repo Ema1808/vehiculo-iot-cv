@@ -153,36 +153,31 @@ export class GestureEngine {
 
   /**
    * Clasifica el gesto de la Mano Izquierda (Navegación / Orugas)
+   * REGLAS:
+   * - Palma cerrada (puño cerrado) = RETROCEDER (ID: 2)
+   * - Inclinación lateral izquierda = GIRAR_IZQUIERDA (ID: 3)
+   * - Inclinación lateral derecha   = GIRAR_DERECHA (ID: 4)
+   * - Palma abierta (dedos extendidos sin inclinación) = AVANZAR (ID: 1)
    */
   classifyLeftHand(metrics) {
     if (!metrics) return { commandName: "NEUTRAL", commandId: null, heuristicScore: 0.0, label: "Sin mano" };
 
     const f = metrics.fingers;
 
-    // 1. Si los 4 dedos están cerrados = Puño cerrado / DETENER prioritario
+    // 1. Palma cerrada (4 dedos flexionados hacia la palma / puño) = RETROCEDER
     if (!f.index && !f.middle && !f.ring && !f.pinky) {
       return {
-        commandName: "DETENER",
-        commandId: CONFIG.CATALOGO.DETENER.id,
-        heuristicScore: 0.99,
-        label: "Puño cerrado: DETENER"
+        commandName: "RETROCEDER",
+        commandId: CONFIG.CATALOGO.RETROCEDER.id,
+        heuristicScore: 0.98,
+        label: "Palma cerrada: RETROCEDER"
       };
     }
 
     const correctedTilt = metrics.tiltAngle - this.calibration.leftTiltOffset;
     const absTilt = Math.abs(correctedTilt);
 
-    // 2. Comprobación de Zona Muerta (Neutral)
-    if (absTilt < this.thresholds.deadZoneTiltRad && metrics.pitchRatio > 0.55 && metrics.pitchRatio < 1.25) {
-      return {
-        commandName: "NEUTRAL",
-        commandId: null,
-        heuristicScore: 1.0,
-        label: "Zona Muerta (Neutral)"
-      };
-    }
-
-    // 3. Inclinación Lateral (Giro Izquierda / Derecha)
+    // 2. Inclinación Lateral (Giro Izquierda / Derecha con palma abierta)
     if (correctedTilt < -this.thresholds.activeTiltRad) {
       const score = Math.min(1.0, absTilt / (this.thresholds.activeTiltRad * 1.5));
       return {
@@ -203,24 +198,13 @@ export class GestureEngine {
       };
     }
 
-    // 4. Inclinación Longitudinal (Avanzar / Retroceder)
-    // Mano apuntando hacia adelante/arriba con los dedos extendidos
-    if (metrics.pitchRatio >= 1.15 && (metrics.fingers.index || metrics.fingers.middle)) {
+    // 3. Palma abierta (Dedos extendidos hacia arriba / adelante) = AVANZAR
+    if (f.index || f.middle || f.ring || metrics.isOpenHand) {
       return {
         commandName: "AVANZAR",
         commandId: CONFIG.CATALOGO.AVANZAR.id,
-        heuristicScore: 0.90,
-        label: "Inclinación Adelante: AVANZAR"
-      };
-    }
-
-    // Mano apuntando hacia abajo o replegada
-    if (metrics.pitchRatio <= 0.45) {
-      return {
-        commandName: "RETROCEDER",
-        commandId: CONFIG.CATALOGO.RETROCEDER.id,
-        heuristicScore: 0.88,
-        label: "Inclinación Atrás: RETROCEDER"
+        heuristicScore: 0.95,
+        label: "Palma abierta: AVANZAR"
       };
     }
 

@@ -24,27 +24,27 @@ export function runGestureEngineTests() {
     });
   }
 
-  // --- PRUEBA 1: Puño cerrado en mano izquierda activa DETENER ---
+  // --- PRUEBA 1: Palma cerrada en mano izquierda activa RETROCEDER ---
   {
     const fist = SyntheticLandmarks.createFist();
     const metrics = engine.extractHandMetrics(fist);
     const classification = engine.classifyLeftHand(metrics);
     assert(
-      "1. Mano Izquierda: Puño cerrado activa DETENER",
-      classification.commandName === "DETENER" && classification.commandId === CONFIG.CATALOGO.DETENER.id,
-      `Esperado DETENER(9), obtenido: ${classification.commandName}(${classification.commandId})`
+      "1. Mano Izquierda: Palma cerrada (puño) activa RETROCEDER",
+      classification.commandName === "RETROCEDER" && classification.commandId === CONFIG.CATALOGO.RETROCEDER.id,
+      `Esperado RETROCEDER(2), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
-  // --- PRUEBA 2: Mano abierta en reposo genera NEUTRAL ---
+  // --- PRUEBA 2: Palma abierta en mano izquierda activa AVANZAR ---
   {
     const openHand = SyntheticLandmarks.createOpenHand();
     const metrics = engine.extractHandMetrics(openHand);
     const classification = engine.classifyLeftHand(metrics);
     assert(
-      "2. Mano Izquierda: Mano abierta vertical genera NEUTRAL",
-      classification.commandName === "NEUTRAL" && classification.commandId === null,
-      `Esperado NEUTRAL(null), obtenido: ${classification.commandName}(${classification.commandId})`
+      "2. Mano Izquierda: Palma abierta vertical activa AVANZAR",
+      classification.commandName === "AVANZAR" && classification.commandId === CONFIG.CATALOGO.AVANZAR.id,
+      `Esperado AVANZAR(1), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
@@ -72,15 +72,15 @@ export function runGestureEngineTests() {
     );
   }
 
-  // --- PRUEBA 5: Inclinación dentro de la zona muerta genera NEUTRAL ---
+  // --- PRUEBA 5: Palma abierta dentro de zona muerta lateral (sin giro) se mantiene en AVANZAR ---
   {
     const deadZoneHand = SyntheticLandmarks.createTiltedHand(0.12); // ~6.8° (< 11.5° deadzone)
     const metrics = engine.extractHandMetrics(deadZoneHand);
     const classification = engine.classifyLeftHand(metrics);
     assert(
-      "5. Mano Izquierda: Inclinación dentro de zona muerta (±11.5°) se mantiene en NEUTRAL",
-      classification.commandName === "NEUTRAL",
-      `Esperado NEUTRAL, obtenido: ${classification.commandName}`
+      "5. Mano Izquierda: Palma abierta dentro de zona muerta lateral (±11.5°) se mantiene en AVANZAR",
+      classification.commandName === "AVANZAR" && classification.commandId === CONFIG.CATALOGO.AVANZAR.id,
+      `Esperado AVANZAR(1), obtenido: ${classification.commandName}`
     );
   }
 
