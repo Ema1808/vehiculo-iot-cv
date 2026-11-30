@@ -127,6 +127,9 @@ export class GestureEngine {
     // Dirección específica del dedo índice: ¿apunta hacia abajo rectilíneo?
     const indexPointingDown = (indexTip.y > indexPip.y) && (indexPip.y > indexMcp.y) && ((indexTip.y - indexMcp.y) > palmScale * 0.45);
 
+    // Orientación general de la mano o dedos apuntando hacia abajo
+    const handPointingDown = (middleTip.y > wrist.y) || (vy < -palmScale * 0.25);
+
     // ¿Pulgar apuntando claramente hacia arriba por encima de los nudillos?
     const thumbPointingUp = (indexMcp.y - thumbTip.y) > (palmScale * 0.35);
 
@@ -139,6 +142,7 @@ export class GestureEngine {
       isPinching,
       pinchDistance,
       indexPointingDown,
+      handPointingDown,
       thumbPointingUp,
       fingers: {
         thumb: thumbExtended,
@@ -154,30 +158,42 @@ export class GestureEngine {
   /**
    * Clasifica el gesto de la Mano Derecha (Navegación / Orugas)
    * REGLAS:
-   * - Palma cerrada (puño cerrado) = RETROCEDER (ID: 2)
+   * - Puño cerrado = DETENER (ID: 9) [Parada de emergencia unificada]
+   * - Dedos apuntando hacia abajo = RETROCEDER (ID: 2)
    * - Inclinación lateral izquierda = GIRAR_IZQUIERDA (ID: 3)
    * - Inclinación lateral derecha   = GIRAR_DERECHA (ID: 4)
-   * - Palma abierta (dedos extendidos sin inclinación) = AVANZAR (ID: 1)
+   * - Palma abierta vertical (dedos hacia arriba) = AVANZAR (ID: 1)
    */
   classifyRightHand(metrics) {
     if (!metrics) return { commandName: "NEUTRAL", commandId: null, heuristicScore: 0.0, label: "Sin mano" };
 
     const f = metrics.fingers;
 
-    // 1. Palma cerrada (4 dedos flexionados hacia la palma / puño) = RETROCEDER
+    // 1. Puño cerrado (4 dedos flexionados hacia la palma) = DETENER (Parada de emergencia prioritaria)
     if (!f.index && !f.middle && !f.ring && !f.pinky) {
       return {
-        commandName: "RETROCEDER",
-        commandId: CONFIG.CATALOGO.RETROCEDER.id,
-        heuristicScore: 0.98,
-        label: "Palma cerrada: RETROCEDER"
+        commandName: "DETENER",
+        commandId: CONFIG.CATALOGO.DETENER.id,
+        heuristicScore: 0.99,
+        label: "Puño cerrado: DETENER"
       };
     }
 
     const correctedTilt = metrics.tiltAngle - this.calibration.rightTiltOffset;
     const absTilt = Math.abs(correctedTilt);
 
-    // 2. Inclinación Lateral (Giro Izquierda / Derecha con palma abierta)
+    // 2. Dedos orientados hacia abajo = RETROCEDER (ID: 2)
+    const isPointingDown = metrics.handPointingDown || metrics.indexPointingDown;
+    if (isPointingDown && (f.index || f.middle || f.ring || f.pinky)) {
+      return {
+        commandName: "RETROCEDER",
+        commandId: CONFIG.CATALOGO.RETROCEDER.id,
+        heuristicScore: 0.96,
+        label: "Palma hacia abajo: RETROCEDER"
+      };
+    }
+
+    // 3. Inclinación Lateral (Giro Izquierda / Derecha con palma orientada hacia arriba)
     // En vista espejo (webcam frontal), inclinar hacia la izquierda del usuario genera tilt positivo
     if (correctedTilt > this.thresholds.activeTiltRad) {
       const score = Math.min(1.0, absTilt / (this.thresholds.activeTiltRad * 1.5));
@@ -200,7 +216,7 @@ export class GestureEngine {
       };
     }
 
-    // 3. Palma abierta (Dedos extendidos hacia arriba / adelante) = AVANZAR
+    // 4. Palma abierta vertical (Dedos extendidos hacia arriba) = AVANZAR
     if (f.index || f.middle || f.ring || metrics.isOpenHand) {
       return {
         commandName: "AVANZAR",

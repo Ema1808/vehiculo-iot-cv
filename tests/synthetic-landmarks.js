@@ -58,6 +58,48 @@ export class SyntheticLandmarks {
   }
 
   /**
+   * Mano con dedos extendidos orientados hacia abajo (Retroceder)
+   */
+  static createHandPointingDown(scale = 0.15) {
+    const originX = 0.5;
+    const originY = 0.30;
+    const lms = [];
+    lms[0] = { x: originX, y: originY, z: 0.0 };
+
+    // 1-4: Pulgar
+    lms[1] = { x: originX - scale * 0.25, y: originY + scale * 0.20, z: -0.01 };
+    lms[2] = { x: originX - scale * 0.48, y: originY + scale * 0.35, z: -0.02 };
+    lms[3] = { x: originX - scale * 0.65, y: originY + scale * 0.55, z: -0.03 };
+    lms[4] = { x: originX - scale * 0.78, y: originY + scale * 0.72, z: -0.04 };
+
+    // 5-8: Índice hacia abajo
+    lms[5] = { x: originX - scale * 0.30, y: originY + scale * 0.75, z: 0.0 };
+    lms[6] = { x: originX - scale * 0.30, y: originY + scale * 1.05, z: -0.01 };
+    lms[7] = { x: originX - scale * 0.30, y: originY + scale * 1.30, z: -0.02 };
+    lms[8] = { x: originX - scale * 0.30, y: originY + scale * 1.55, z: -0.03 };
+
+    // 9-12: Medio hacia abajo
+    lms[9] = { x: originX, y: originY + scale * 0.80, z: 0.0 };
+    lms[10] = { x: originX, y: originY + scale * 1.15, z: -0.01 };
+    lms[11] = { x: originX, y: originY + scale * 1.40, z: -0.02 };
+    lms[12] = { x: originX, y: originY + scale * 1.65, z: -0.03 };
+
+    // 13-16: Anular hacia abajo
+    lms[13] = { x: originX + scale * 0.28, y: originY + scale * 0.74, z: 0.0 };
+    lms[14] = { x: originX + scale * 0.28, y: originY + scale * 1.05, z: -0.01 };
+    lms[15] = { x: originX + scale * 0.28, y: originY + scale * 1.28, z: -0.02 };
+    lms[16] = { x: originX + scale * 0.28, y: originY + scale * 1.50, z: -0.03 };
+
+    // 17-20: Meñique hacia abajo
+    lms[17] = { x: originX + scale * 0.50, y: originY + scale * 0.65, z: 0.0 };
+    lms[18] = { x: originX + scale * 0.50, y: originY + scale * 0.88, z: -0.01 };
+    lms[19] = { x: originX + scale * 0.50, y: originY + scale * 1.08, z: -0.02 };
+    lms[20] = { x: originX + scale * 0.50, y: originY + scale * 1.28, z: -0.03 };
+
+    return lms;
+  }
+
+  /**
    * Puño cerrado: dedos doblados hacia adentro con puntas replegadas hacia la palma
    */
   static createFist(scale = 0.15) {

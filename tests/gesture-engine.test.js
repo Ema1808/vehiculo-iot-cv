@@ -24,15 +24,27 @@ export function runGestureEngineTests() {
     });
   }
 
-  // --- PRUEBA 1: Palma cerrada en mano derecha activa RETROCEDER ---
+  // --- PRUEBA 1: Mano derecha con dedos orientados hacia abajo activa RETROCEDER ---
+  {
+    const pointingDown = SyntheticLandmarks.createHandPointingDown();
+    const metrics = engine.extractHandMetrics(pointingDown);
+    const classification = engine.classifyRightHand(metrics);
+    assert(
+      "1. Mano Derecha: Dedos apuntando abajo activa RETROCEDER",
+      classification.commandName === "RETROCEDER" && classification.commandId === CONFIG.CATALOGO.RETROCEDER.id,
+      `Esperado RETROCEDER(2), obtenido: ${classification.commandName}(${classification.commandId})`
+    );
+  }
+
+  // --- PRUEBA 1b: Mano derecha con puño cerrado activa DETENER ---
   {
     const fist = SyntheticLandmarks.createFist();
     const metrics = engine.extractHandMetrics(fist);
     const classification = engine.classifyRightHand(metrics);
     assert(
-      "1. Mano Derecha: Palma cerrada (puño) activa RETROCEDER",
-      classification.commandName === "RETROCEDER" && classification.commandId === CONFIG.CATALOGO.RETROCEDER.id,
-      `Esperado RETROCEDER(2), obtenido: ${classification.commandName}(${classification.commandId})`
+      "1b. Mano Derecha: Puño cerrado activa DETENER",
+      classification.commandName === "DETENER" && classification.commandId === CONFIG.CATALOGO.DETENER.id,
+      `Esperado DETENER(9), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
