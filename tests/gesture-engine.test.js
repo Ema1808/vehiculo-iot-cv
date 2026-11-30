@@ -8,9 +8,9 @@
  * ============================================================================
  */
 
-import { GestureEngine } from "../js/gesture-engine.js";
+import { GestureEngine } from "../assets/js/gesture-engine.js";
 import { SyntheticLandmarks } from "./synthetic-landmarks.js";
-import { CONFIG } from "../js/config.js";
+import { CONFIG } from "../assets/js/config.js";
 
 export function runGestureEngineTests() {
   const engine = new GestureEngine();

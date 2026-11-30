@@ -49,28 +49,33 @@ flowchart TD
 ```text
 vehiculo-iot-cv/
 ├── .gitignore                      # Exclusiones de control de versiones
-├── favicon.svg                     # Icono reticular vectorial SVG de IoT
 ├── index.html                      # Interfaz responsiva HUD accesible con Bootstrap 5.3
 ├── package.json                    # Configuración de scripts (test y start)
 ├── vercel.json                     # Despliegue estático SPA con cabeceras de seguridad
 ├── README.md                       # Documentación técnica completa
-├── css/
-│   └── styles.css                  # Tema oscuro cyberpunk glassmorphism y HUD
-├── js/
-│   ├── config.js                   # Catálogo oficial de comandos, endpoints y umbrales
-│   ├── camera.js                   # Encapsulamiento de WebRTC getUserMedia y ciclos de vida
-│   ├── hand-tracker.js             # MediaPipe HandLandmarker (WASM/GPU, 30 FPS monotónico)
-│   ├── gesture-engine.js           # Motor matemático puro de normalización y clasificación
-│   ├── command-controller.js       # Máquina de estados finitos, debounce (250ms) y watchdog (200ms)
-│   ├── api-client.js               # Cliente HTTP REST centralizado con AbortController
-│   ├── ws-client.js                # Cliente WSS con reconexión exponencial y telemetría
-│   ├── ui.js                       # Renderizador de Canvas 21-landmarks, HUD y consola acotada
-│   └── app.js                      # Orquestador principal e inyección de dependencias
+├── assets/                         # Recursos estáticos y módulos fuente
+│   ├── favicon.svg                 # Icono reticular vectorial SVG de IoT
+│   ├── css/
+│   │   └── styles.css              # Tema oscuro cyberpunk glassmorphism y HUD
+│   └── js/
+│       ├── config.js               # Catálogo oficial de comandos, endpoints y umbrales
+│       ├── camera.js               # Encapsulamiento de WebRTC getUserMedia y ciclos de vida
+│       ├── hand-tracker.js         # MediaPipe HandLandmarker (WASM/GPU, 30 FPS monotónico)
+│       ├── gesture-engine.js       # Motor matemático puro de normalización y clasificación
+│       ├── command-controller.js   # Máquina de estados finitos, debounce (250ms) y watchdog (200ms)
+│       ├── api-client.js           # Cliente HTTP REST centralizado con AbortController
+│       ├── ws-client.js            # Cliente WSS con reconexión exponencial y telemetría
+│       ├── ui.js                   # Renderizador de Canvas 21-landmarks, HUD y consola acotada
+│       └── app.js                  # Orquestador principal e inyección de dependencias
+├── docs/                           # Documentación oficial de entrega (Dossier PDF y HTML)
 └── tests/
     ├── synthetic-landmarks.js      # Fixtures anatómicos deterministas de 21 landmarks
     ├── gesture-engine.test.js      # Suite de 12 pruebas unitarias de cinemática y seguridad
     ├── run-node.js                 # Ejecutor CLI en Node.js
-    └── runner.html                 # Ejecutor visual in-browser con métricas de rendimiento
+    ├── runner.html                 # Ejecutor visual in-browser con métricas de rendimiento
+    ├── ws-monitor.html             # Monitor WebSocket independiente en navegador
+    ├── test-all-gestures-wss.py    # Suite de pruebas automatizadas WSS en vivo (11/11 PASS)
+    └── thunder-collection_vehiculo-iot-cv.json # Colección de pruebas para Thunder Client
 ```
 
 ---
