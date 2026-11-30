@@ -58,6 +58,20 @@ export class SyntheticLandmarks {
   }
 
   /**
+   * Gesto en "L": Pulgar horizontal e Índice vertical extendidos a 90°, demás dedos cerrados (Retroceder)
+   */
+  static createLGesture(scale = 0.15) {
+    const lms = this.createPointingIndex(true, scale);
+    const originY = 0.70;
+    // Extender pulgar horizontalmente a 90° respecto al índice
+    lms[1] = { x: 0.5 - scale * 0.25, y: originY - scale * 0.15, z: 0.0 };
+    lms[2] = { x: 0.5 - scale * 0.48, y: originY - scale * 0.25, z: 0.0 };
+    lms[3] = { x: 0.5 - scale * 0.65, y: originY - scale * 0.30, z: 0.0 };
+    lms[4] = { x: 0.5 - scale * 0.85, y: originY - scale * 0.32, z: 0.0 };
+    return lms;
+  }
+
+  /**
    * Mano con dedos extendidos orientados hacia abajo (Retroceder)
    */
   static createHandPointingDown(scale = 0.15) {

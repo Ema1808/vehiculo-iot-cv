@@ -24,13 +24,13 @@ export function runGestureEngineTests() {
     });
   }
 
-  // --- PRUEBA 1: Mano derecha con dedos orientados hacia abajo activa RETROCEDER ---
+  // --- PRUEBA 1: Mano derecha con Gesto en L (Pulgar + Índice 90°) activa RETROCEDER ---
   {
-    const pointingDown = SyntheticLandmarks.createHandPointingDown();
-    const metrics = engine.extractHandMetrics(pointingDown);
+    const lGesture = SyntheticLandmarks.createLGesture();
+    const metrics = engine.extractHandMetrics(lGesture);
     const classification = engine.classifyRightHand(metrics);
     assert(
-      "1. Mano Derecha: Dedos apuntando abajo activa RETROCEDER",
+      "1. Mano Derecha: Gesto en L (Pulgar+Índice 90°) activa RETROCEDER",
       classification.commandName === "RETROCEDER" && classification.commandId === CONFIG.CATALOGO.RETROCEDER.id,
       `Esperado RETROCEDER(2), obtenido: ${classification.commandName}(${classification.commandId})`
     );

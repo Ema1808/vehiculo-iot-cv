@@ -157,9 +157,9 @@ export class GestureEngine {
 
   /**
    * Clasifica el gesto de la Mano Derecha (Navegación / Orugas)
-   * REGLAS:
-   * - Puño cerrado = DETENER (ID: 9) [Parada de emergencia unificada]
-   * - Dedos apuntando hacia abajo = RETROCEDER (ID: 2)
+   * REGLAS TOTALMENTE DIFERENCIADAS (Sin repetición con Mano Izquierda):
+   * - Puño cerrado = DETENER (ID: 9) [Parada de emergencia prioritaria universal]
+   * - Gesto en "L" (Pulgar e Índice en 90°) = RETROCEDER (ID: 2)
    * - Inclinación lateral izquierda = GIRAR_IZQUIERDA (ID: 3)
    * - Inclinación lateral derecha   = GIRAR_DERECHA (ID: 4)
    * - Palma abierta vertical (dedos hacia arriba) = AVANZAR (ID: 1)
@@ -179,19 +179,21 @@ export class GestureEngine {
       };
     }
 
-    const correctedTilt = metrics.tiltAngle - this.calibration.rightTiltOffset;
-    const absTilt = Math.abs(correctedTilt);
-
-    // 2. Dedos orientados hacia abajo = RETROCEDER (ID: 2)
-    const isPointingDown = metrics.handPointingDown || metrics.indexPointingDown;
-    if (isPointingDown && (f.index || f.middle || f.ring || f.pinky)) {
+    // 2. Gesto en "L" (Pulgar horizontal + Índice vertical a 90°, medio/anular/meñique cerrados) = RETROCEDER (ID: 2)
+    // Totalmente único: no se confunde con BAJAR_BRAZO (índice abajo en mano izq) ni SUBIR_BRAZO (solo índice arriba en mano izq)
+    const isLGesture = f.thumb && f.index && !f.middle && !f.ring && !f.pinky && !metrics.isPinching;
+    const isRockGesture = f.index && f.pinky && !f.middle && !f.ring;
+    if (isLGesture || isRockGesture) {
       return {
         commandName: "RETROCEDER",
         commandId: CONFIG.CATALOGO.RETROCEDER.id,
         heuristicScore: 0.96,
-        label: "Palma hacia abajo: RETROCEDER"
+        label: isLGesture ? "Gesto en L (90°): RETROCEDER" : "Gesto Cuernos: RETROCEDER"
       };
     }
+
+    const correctedTilt = metrics.tiltAngle - this.calibration.rightTiltOffset;
+    const absTilt = Math.abs(correctedTilt);
 
     // 3. Inclinación Lateral (Giro Izquierda / Derecha con palma orientada hacia arriba)
     // En vista espejo (webcam frontal), inclinar hacia la izquierda del usuario genera tilt positivo
