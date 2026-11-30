@@ -1,0 +1,252 @@
+{
+  "info": {
+    "_postman_id": "c1111111-2222-3333-4444-555555555555",
+    "name": "Vehiculo IoT - CV Gestures (Thunder Client / Postman)",
+    "description": "Colección completa de los 11 comandos para Excavadora IoT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. DETENER (STOP Prioritario - ID 9)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 9,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "02. AVANZAR (Palma Abierta Der - ID 1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 1,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "03. RETROCEDER (Puño Cerrado Der - ID 2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 2,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "04. GIRAR_IZQ (Inclinación Izq Der - ID 3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 3,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "05. GIRAR_DER (Inclinación Der Der - ID 4)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 4,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "06. SUBIR_BRAZO (Índice Arriba Izq - ID 5)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 5,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "07. BAJAR_BRAZO (Índice Abajo Izq - ID 6)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 6,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "08. GIRO_CARRO_IZQ (Pinza Izq - ID 7)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 7,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "09. GIRO_CARRO_DER (Meñique Izq - ID 8)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 8,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "10. LUCES (Signo Victoria V Izq - ID 25)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 25,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    },
+    {
+      "name": "11. SONIDO (Pulgar Arriba Izq - ID 26)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_comando\": 26,\n  \"origen\": \"THUNDER-CLIENT-CV\"\n}"
+        },
+        "url": {
+          "raw": "https://vehiculo-iot-excavadora.duckdns.org/vehiculos/1/movimiento",
+          "protocol": "https",
+          "host": ["vehiculo-iot-excavadora", "duckdns", "org"],
+          "path": ["vehiculos", "1", "movimiento"]
+        }
+      }
+    }
+  ]
+}
