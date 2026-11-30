@@ -81,17 +81,17 @@ Los comandos corresponden estrictamente al catálogo de la base de datos de prod
 
 | ID Comando | Código | Nombre en BD / API | Mano | Gesto Físico Requerido | Mecanismo del Vehículo |
 |:---:|:---:|:---|:---:|:---|:---|
-| **1** | `1` | `AVANZAR` | Izquierda | Palma abierta (dedos extendidos) | Motores Orugas Adelante |
-| **2** | `2` | `RETROCEDER` | Izquierda | Palma cerrada (puño izquierdo cerrado) | Motores Orugas Reversa |
-| **3** | `3` | `GIRAR_IZQUIERDA` | Izquierda | Palma abierta inclinada a la izquierda ($<-17.2^\circ$) | Oruga Izquierda Reversa / Der Adelante |
-| **4** | `4` | `GIRAR_DERECHA` | Izquierda | Palma abierta inclinada a la derecha ($>+17.2^\circ$) | Oruga Derecha Reversa / Izq Adelante |
-| **5** | `5` | `SUBIR_BRAZO` | Derecha | Dedo índice extendido apuntando hacia arriba | Servomotor Pluma Principal Elevación |
-| **6** | `6` | `BAJAR_BRAZO` | Derecha | Dedo índice extendido apuntando hacia abajo | Servomotor Pluma Principal Descenso |
-| **7** | `7` | `GIRAR_CARRO_IZQ` | Derecha | Pinza (Pinch) entre pulgar e índice ($<0.32 d_{\text{palma}}$) | Rotación de Cabina hacia la Izquierda |
-| **8** | `8` | `GIRAR_CARRO_DER` | Derecha | Dedo meñique extendido aislado | Rotación de Cabina hacia la Derecha |
-| **9** | `9` | `DETENER` | Derecha / Ambas | Puño derecho cerrado, ambos puños, watchdog o botón STOP | Detención Inmediata de Actuadores |
-| **25** | `25` | `LUCES` | Derecha | Signo de Victoria / Paz (dedos índice y medio en V) | Alternar Faros de Iluminación LED |
-| **26** | `26` | `SONIDO` | Derecha | Pulgar arriba (Thumbs Up) aislado | Claxon / Bocina de Advertencia |
+| **1** | `1` | `AVANZAR` | Derecha | Palma abierta (dedos extendidos) | Motores Orugas Adelante |
+| **2** | `2` | `RETROCEDER` | Derecha | Palma cerrada (puño derecho cerrado) | Motores Orugas Reversa |
+| **3** | `3` | `GIRAR_IZQUIERDA` | Derecha | Palma abierta inclinada a la izquierda ($<-17.2^\circ$) | Oruga Izquierda Reversa / Der Adelante |
+| **4** | `4` | `GIRAR_DERECHA` | Derecha | Palma abierta inclinada a la derecha ($>+17.2^\circ$) | Oruga Derecha Reversa / Izq Adelante |
+| **5** | `5` | `SUBIR_BRAZO` | Izquierda | Dedo índice extendido apuntando hacia arriba | Servomotor Pluma Principal Elevación |
+| **6** | `6` | `BAJAR_BRAZO` | Izquierda | Dedo índice extendido apuntando hacia abajo | Servomotor Pluma Principal Descenso |
+| **7** | `7` | `GIRAR_CARRO_IZQ` | Izquierda | Pinza (Pinch) entre pulgar e índice ($<0.32 d_{\text{palma}}$) | Rotación de Cabina hacia la Izquierda |
+| **8** | `8` | `GIRAR_CARRO_DER` | Izquierda | Dedo meñique extendido aislado | Rotación de Cabina hacia la Derecha |
+| **9** | `9` | `DETENER` | Izquierda / Ambas | Puño izquierdo cerrado, ambos puños, watchdog o botón STOP | Detención Inmediata de Actuadores |
+| **25** | `25` | `LUCES` | Izquierda | Signo de Victoria / Paz (dedos índice y medio en V) | Alternar Faros de Iluminación LED |
+| **26** | `26` | `SONIDO` | Izquierda | Pulgar arriba (Thumbs Up) aislado | Claxon / Bocina de Advertencia |
 
 ### Contrato REST (Despacho de Movimiento):
 - **Método y Ruta:** `POST /vehiculos/1/movimiento`

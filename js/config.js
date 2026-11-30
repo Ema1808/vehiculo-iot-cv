@@ -39,17 +39,17 @@ export const CONFIG = {
 
   // --- 4. CATÁLOGO REAL DE COMANDOS EN AMAZON RDS ---
   CATALOGO: {
-    AVANZAR: { id: 1, codigo: 1, nombre: "AVANZAR", desc: "Mover orugas adelante", mano: "IZQUIERDA" },
-    RETROCEDER: { id: 2, codigo: 2, nombre: "RETROCEDER", desc: "Mover orugas atrás", mano: "IZQUIERDA" },
-    GIRAR_IZQUIERDA: { id: 3, codigo: 3, nombre: "GIRAR_IZQUIERDA", desc: "Giro orugas izquierda", mano: "IZQUIERDA" },
-    GIRAR_DERECHA: { id: 4, codigo: 4, nombre: "GIRAR_DERECHA", desc: "Giro orugas derecha", mano: "IZQUIERDA" },
-    SUBIR_BRAZO: { id: 5, codigo: 5, nombre: "SUBIR_BRAZO", desc: "Elevar pluma/brazo", mano: "DERECHA" },
-    BAJAR_BRAZO: { id: 6, codigo: 6, nombre: "BAJAR_BRAZO", desc: "Descender pluma/brazo", mano: "DERECHA" },
-    GIRAR_CARRO_IZQ: { id: 7, codigo: 7, nombre: "ABRIR_PALA", alias: "GIRAR_CARRO_IZQ", desc: "Rotación cabina izquierda", mano: "DERECHA" },
-    GIRAR_CARRO_DER: { id: 8, codigo: 8, nombre: "CERRAR_PALA", alias: "GIRAR_CARRO_DER", desc: "Rotación cabina derecha", mano: "DERECHA" },
+    AVANZAR: { id: 1, codigo: 1, nombre: "AVANZAR", desc: "Mover orugas adelante", mano: "DERECHA" },
+    RETROCEDER: { id: 2, codigo: 2, nombre: "RETROCEDER", desc: "Mover orugas atrás", mano: "DERECHA" },
+    GIRAR_IZQUIERDA: { id: 3, codigo: 3, nombre: "GIRAR_IZQUIERDA", desc: "Giro orugas izquierda", mano: "DERECHA" },
+    GIRAR_DERECHA: { id: 4, codigo: 4, nombre: "GIRAR_DERECHA", desc: "Giro orugas derecha", mano: "DERECHA" },
+    SUBIR_BRAZO: { id: 5, codigo: 5, nombre: "SUBIR_BRAZO", desc: "Elevar pluma/brazo", mano: "IZQUIERDA" },
+    BAJAR_BRAZO: { id: 6, codigo: 6, nombre: "BAJAR_BRAZO", desc: "Descender pluma/brazo", mano: "IZQUIERDA" },
+    GIRAR_CARRO_IZQ: { id: 7, codigo: 7, nombre: "ABRIR_PALA", alias: "GIRAR_CARRO_IZQ", desc: "Rotación cabina izquierda", mano: "IZQUIERDA" },
+    GIRAR_CARRO_DER: { id: 8, codigo: 8, nombre: "CERRAR_PALA", alias: "GIRAR_CARRO_DER", desc: "Rotación cabina derecha", mano: "IZQUIERDA" },
     DETENER: { id: 9, codigo: 9, nombre: "DETENER", desc: "Parada de emergencia (Stop)", mano: "GLOBAL" },
-    LUCES: { id: 25, codigo: 25, nombre: "LUCES", desc: "Alternar faros frontales", mano: "DERECHA" },
-    SONIDO: { id: 26, codigo: 26, nombre: "SONIDO", desc: "Alternar claxon/motor", mano: "DERECHA" }
+    LUCES: { id: 25, codigo: 25, nombre: "LUCES", desc: "Alternar faros frontales", mano: "IZQUIERDA" },
+    SONIDO: { id: 26, codigo: 26, nombre: "SONIDO", desc: "Alternar claxon/motor", mano: "IZQUIERDA" }
   },
 
   // --- 5. PARÁMETROS FIJADOS DE MEDIAPIPE TASKS VISION ---

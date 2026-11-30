@@ -152,14 +152,14 @@ export class GestureEngine {
   }
 
   /**
-   * Clasifica el gesto de la Mano Izquierda (Navegación / Orugas)
+   * Clasifica el gesto de la Mano Derecha (Navegación / Orugas)
    * REGLAS:
    * - Palma cerrada (puño cerrado) = RETROCEDER (ID: 2)
    * - Inclinación lateral izquierda = GIRAR_IZQUIERDA (ID: 3)
    * - Inclinación lateral derecha   = GIRAR_DERECHA (ID: 4)
    * - Palma abierta (dedos extendidos sin inclinación) = AVANZAR (ID: 1)
    */
-  classifyLeftHand(metrics) {
+  classifyRightHand(metrics) {
     if (!metrics) return { commandName: "NEUTRAL", commandId: null, heuristicScore: 0.0, label: "Sin mano" };
 
     const f = metrics.fingers;
@@ -174,7 +174,7 @@ export class GestureEngine {
       };
     }
 
-    const correctedTilt = metrics.tiltAngle - this.calibration.leftTiltOffset;
+    const correctedTilt = metrics.tiltAngle - this.calibration.rightTiltOffset;
     const absTilt = Math.abs(correctedTilt);
 
     // 2. Inclinación Lateral (Giro Izquierda / Derecha con palma abierta)
@@ -219,9 +219,9 @@ export class GestureEngine {
   }
 
   /**
-   * Clasifica el gesto de la Mano Derecha (Mecanismos / Brazo y Carro)
+   * Clasifica el gesto de la Mano Izquierda (Mecanismos / Brazo y Carro)
    */
-  classifyRightHand(metrics) {
+  classifyLeftHand(metrics) {
     if (!metrics) return { commandName: "NEUTRAL", commandId: null, heuristicScore: 0.0, label: "Sin mano" };
 
     const f = metrics.fingers;
@@ -376,20 +376,7 @@ export class GestureEngine {
     }
 
     // Regla 3: Un solo movimiento activo a la vez (Exclusión mutua)
-    // Si la mano izquierda solicita traslación, tiene prioridad sobre actuadores auxiliares
-    if (leftHandResult && leftHandResult.commandName !== "NEUTRAL") {
-      return {
-        commandName: leftHandResult.commandName,
-        commandId: leftHandResult.commandId,
-        heuristicScore: leftHandResult.heuristicScore,
-        sourceHand: "IZQUIERDA",
-        reason: leftHandResult.label,
-        left: leftHandResult,
-        right: rightHandResult
-      };
-    }
-
-    // Regla 4: Si no hay traslación, se evalúan mecanismos de la mano derecha
+    // Si la mano derecha solicita traslación, tiene prioridad sobre actuadores auxiliares
     if (rightHandResult && rightHandResult.commandName !== "NEUTRAL") {
       return {
         commandName: rightHandResult.commandName,
@@ -397,6 +384,19 @@ export class GestureEngine {
         heuristicScore: rightHandResult.heuristicScore,
         sourceHand: "DERECHA",
         reason: rightHandResult.label,
+        left: leftHandResult,
+        right: rightHandResult
+      };
+    }
+
+    // Regla 4: Si no hay traslación, se evalúan mecanismos de la mano izquierda
+    if (leftHandResult && leftHandResult.commandName !== "NEUTRAL") {
+      return {
+        commandName: leftHandResult.commandName,
+        commandId: leftHandResult.commandId,
+        heuristicScore: leftHandResult.heuristicScore,
+        sourceHand: "IZQUIERDA",
+        reason: leftHandResult.label,
         left: leftHandResult,
         right: rightHandResult
       };

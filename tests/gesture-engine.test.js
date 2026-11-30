@@ -24,25 +24,25 @@ export function runGestureEngineTests() {
     });
   }
 
-  // --- PRUEBA 1: Palma cerrada en mano izquierda activa RETROCEDER ---
+  // --- PRUEBA 1: Palma cerrada en mano derecha activa RETROCEDER ---
   {
     const fist = SyntheticLandmarks.createFist();
     const metrics = engine.extractHandMetrics(fist);
-    const classification = engine.classifyLeftHand(metrics);
+    const classification = engine.classifyRightHand(metrics);
     assert(
-      "1. Mano Izquierda: Palma cerrada (puño) activa RETROCEDER",
+      "1. Mano Derecha: Palma cerrada (puño) activa RETROCEDER",
       classification.commandName === "RETROCEDER" && classification.commandId === CONFIG.CATALOGO.RETROCEDER.id,
       `Esperado RETROCEDER(2), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
-  // --- PRUEBA 2: Palma abierta en mano izquierda activa AVANZAR ---
+  // --- PRUEBA 2: Palma abierta en mano derecha activa AVANZAR ---
   {
     const openHand = SyntheticLandmarks.createOpenHand();
     const metrics = engine.extractHandMetrics(openHand);
-    const classification = engine.classifyLeftHand(metrics);
+    const classification = engine.classifyRightHand(metrics);
     assert(
-      "2. Mano Izquierda: Palma abierta vertical activa AVANZAR",
+      "2. Mano Derecha: Palma abierta vertical activa AVANZAR",
       classification.commandName === "AVANZAR" && classification.commandId === CONFIG.CATALOGO.AVANZAR.id,
       `Esperado AVANZAR(1), obtenido: ${classification.commandName}(${classification.commandId})`
     );
@@ -52,9 +52,9 @@ export function runGestureEngineTests() {
   {
     const leftTilted = SyntheticLandmarks.createTiltedHand(0.45); // +25.7° (Inclinación hacia la izquierda del usuario)
     const metrics = engine.extractHandMetrics(leftTilted);
-    const classification = engine.classifyLeftHand(metrics);
+    const classification = engine.classifyRightHand(metrics);
     assert(
-      "3. Mano Izquierda: Inclinación lateral izquierda activa GIRAR_IZQUIERDA",
+      "3. Mano Derecha: Inclinación lateral izquierda activa GIRAR_IZQUIERDA",
       classification.commandName === "GIRAR_IZQUIERDA" && classification.commandId === CONFIG.CATALOGO.GIRAR_IZQUIERDA.id,
       `Esperado GIRAR_IZQUIERDA(3), obtenido: ${classification.commandName}(${classification.commandId})`
     );
@@ -64,9 +64,9 @@ export function runGestureEngineTests() {
   {
     const rightTilted = SyntheticLandmarks.createTiltedHand(-0.45); // -25.7° (Inclinación hacia la derecha del usuario)
     const metrics = engine.extractHandMetrics(rightTilted);
-    const classification = engine.classifyLeftHand(metrics);
+    const classification = engine.classifyRightHand(metrics);
     assert(
-      "4. Mano Izquierda: Inclinación lateral derecha activa GIRAR_DERECHA",
+      "4. Mano Derecha: Inclinación lateral derecha activa GIRAR_DERECHA",
       classification.commandName === "GIRAR_DERECHA" && classification.commandId === CONFIG.CATALOGO.GIRAR_DERECHA.id,
       `Esperado GIRAR_DERECHA(4), obtenido: ${classification.commandName}(${classification.commandId})`
     );
@@ -76,69 +76,69 @@ export function runGestureEngineTests() {
   {
     const deadZoneHand = SyntheticLandmarks.createTiltedHand(0.12); // ~6.8° (< 11.5° deadzone)
     const metrics = engine.extractHandMetrics(deadZoneHand);
-    const classification = engine.classifyLeftHand(metrics);
+    const classification = engine.classifyRightHand(metrics);
     assert(
-      "5. Mano Izquierda: Palma abierta dentro de zona muerta lateral (±11.5°) se mantiene en AVANZAR",
+      "5. Mano Derecha: Palma abierta dentro de zona muerta lateral (±11.5°) se mantiene en AVANZAR",
       classification.commandName === "AVANZAR" && classification.commandId === CONFIG.CATALOGO.AVANZAR.id,
       `Esperado AVANZAR(1), obtenido: ${classification.commandName}`
     );
   }
 
-  // --- PRUEBA 6: Dedo índice arriba en mano derecha activa SUBIR_BRAZO ---
+  // --- PRUEBA 6: Dedo índice arriba en mano izquierda activa SUBIR_BRAZO ---
   {
     const pointingUp = SyntheticLandmarks.createPointingIndex(true);
     const metrics = engine.extractHandMetrics(pointingUp);
-    const classification = engine.classifyRightHand(metrics);
+    const classification = engine.classifyLeftHand(metrics);
     assert(
-      "6. Mano Derecha: Dedo índice apuntando arriba activa SUBIR_BRAZO",
+      "6. Mano Izquierda: Dedo índice apuntando arriba activa SUBIR_BRAZO",
       classification.commandName === "SUBIR_BRAZO" && classification.commandId === CONFIG.CATALOGO.SUBIR_BRAZO.id,
       `Esperado SUBIR_BRAZO(5), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
-  // --- PRUEBA 7: Dedo índice abajo en mano derecha activa BAJAR_BRAZO ---
+  // --- PRUEBA 7: Dedo índice abajo en mano izquierda activa BAJAR_BRAZO ---
   {
     const pointingDown = SyntheticLandmarks.createPointingIndex(false);
     const metrics = engine.extractHandMetrics(pointingDown);
-    const classification = engine.classifyRightHand(metrics);
+    const classification = engine.classifyLeftHand(metrics);
     assert(
-      "7. Mano Derecha: Dedo índice apuntando abajo activa BAJAR_BRAZO",
+      "7. Mano Izquierda: Dedo índice apuntando abajo activa BAJAR_BRAZO",
       classification.commandName === "BAJAR_BRAZO" && classification.commandId === CONFIG.CATALOGO.BAJAR_BRAZO.id,
       `Esperado BAJAR_BRAZO(6), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
-  // --- PRUEBA 8: Pinza pulgar-índice en mano derecha activa GIRO_CARRO_IZQ ---
+  // --- PRUEBA 8: Pinza pulgar-índice en mano izquierda activa GIRO_CARRO_IZQ ---
   {
     const pinch = SyntheticLandmarks.createPinch();
     const metrics = engine.extractHandMetrics(pinch);
-    const classification = engine.classifyRightHand(metrics);
+    const classification = engine.classifyLeftHand(metrics);
     assert(
-      "8. Mano Derecha: Pinza pulgar-índice activa GIRAR_CARRO_IZQ",
+      "8. Mano Izquierda: Pinza pulgar-índice activa GIRAR_CARRO_IZQ",
       classification.commandName === "GIRAR_CARRO_IZQ" && classification.commandId === CONFIG.CATALOGO.GIRAR_CARRO_IZQ.id,
       `Esperado GIRAR_CARRO_IZQ(7), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
-  // --- PRUEBA 9: Signo de Victoria en mano derecha activa LUCES ---
+  // --- PRUEBA 9: Signo de Victoria en mano izquierda activa LUCES ---
   {
     const victory = SyntheticLandmarks.createVictorySign();
     const metrics = engine.extractHandMetrics(victory);
-    const classification = engine.classifyRightHand(metrics);
+    const classification = engine.classifyLeftHand(metrics);
     assert(
-      "9. Mano Derecha: Signo de Victoria (dedos V) activa LUCES",
+      "9. Mano Izquierda: Signo de Victoria (dedos V) activa LUCES",
       classification.commandName === "LUCES" && classification.commandId === CONFIG.CATALOGO.LUCES.id,
       `Esperado LUCES(25), obtenido: ${classification.commandName}(${classification.commandId})`
     );
   }
 
-  // --- PRUEBA 10: Pulgar arriba en mano derecha activa SONIDO ---
+  // --- PRUEBA 10: Pulgar arriba en mano izquierda activa SONIDO ---
   {
     const thumbsUp = SyntheticLandmarks.createThumbsUp();
     const metrics = engine.extractHandMetrics(thumbsUp);
-    const classification = engine.classifyRightHand(metrics);
+    const classification = engine.classifyLeftHand(metrics);
     assert(
-      "10. Mano Derecha: Pulgar arriba (Thumbs Up) activa SONIDO",
+      "10. Mano Izquierda: Pulgar arriba (Thumbs Up) activa SONIDO",
       classification.commandName === "SONIDO" && classification.commandId === CONFIG.CATALOGO.SONIDO.id,
       `Esperado SONIDO(26), obtenido: ${classification.commandName}(${classification.commandId})`
     );
@@ -169,8 +169,8 @@ export function runGestureEngineTests() {
     const metricsClose = engine.extractHandMetrics(closeLeft);
     const metricsFar = engine.extractHandMetrics(farLeft);
 
-    const classClose = engine.classifyLeftHand(metricsClose);
-    const classFar = engine.classifyLeftHand(metricsFar);
+    const classClose = engine.classifyRightHand(metricsClose);
+    const classFar = engine.classifyRightHand(metricsFar);
 
     assert(
       "12. Invarianza de Escala: Misma clasificación de inclinación a diferente distancia de cámara",
