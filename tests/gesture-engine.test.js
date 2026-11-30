@@ -50,7 +50,7 @@ export function runGestureEngineTests() {
 
   // --- PRUEBA 3: Inclinación izquierda más allá del umbral activa GIRAR_IZQUIERDA ---
   {
-    const leftTilted = SyntheticLandmarks.createTiltedHand(-0.45); // -25.7°
+    const leftTilted = SyntheticLandmarks.createTiltedHand(0.45); // +25.7° (Inclinación hacia la izquierda del usuario)
     const metrics = engine.extractHandMetrics(leftTilted);
     const classification = engine.classifyLeftHand(metrics);
     assert(
@@ -62,7 +62,7 @@ export function runGestureEngineTests() {
 
   // --- PRUEBA 4: Inclinación derecha más allá del umbral activa GIRAR_DERECHA ---
   {
-    const rightTilted = SyntheticLandmarks.createTiltedHand(0.45); // +25.7°
+    const rightTilted = SyntheticLandmarks.createTiltedHand(-0.45); // -25.7° (Inclinación hacia la derecha del usuario)
     const metrics = engine.extractHandMetrics(rightTilted);
     const classification = engine.classifyLeftHand(metrics);
     assert(
@@ -163,8 +163,8 @@ export function runGestureEngineTests() {
   // --- PRUEBA 12: Invariancia de Escala (Normalización por palma) ---
   {
     // Mano cercana (escala grande = 0.28) vs mano lejana (escala pequeña = 0.08)
-    const closeLeft = SyntheticLandmarks.createTiltedHand(0.42, 1.0, 0.28);
-    const farLeft = SyntheticLandmarks.createTiltedHand(0.42, 1.0, 0.08);
+    const closeLeft = SyntheticLandmarks.createTiltedHand(-0.42, 1.0, 0.28);
+    const farLeft = SyntheticLandmarks.createTiltedHand(-0.42, 1.0, 0.08);
 
     const metricsClose = engine.extractHandMetrics(closeLeft);
     const metricsFar = engine.extractHandMetrics(farLeft);

@@ -178,7 +178,8 @@ export class GestureEngine {
     const absTilt = Math.abs(correctedTilt);
 
     // 2. Inclinación Lateral (Giro Izquierda / Derecha con palma abierta)
-    if (correctedTilt < -this.thresholds.activeTiltRad) {
+    // En vista espejo (webcam frontal), inclinar hacia la izquierda del usuario genera tilt positivo
+    if (correctedTilt > this.thresholds.activeTiltRad) {
       const score = Math.min(1.0, absTilt / (this.thresholds.activeTiltRad * 1.5));
       return {
         commandName: "GIRAR_IZQUIERDA",
@@ -188,7 +189,8 @@ export class GestureEngine {
       };
     }
 
-    if (correctedTilt > this.thresholds.activeTiltRad) {
+    // Inclinar hacia la derecha del usuario genera tilt negativo
+    if (correctedTilt < -this.thresholds.activeTiltRad) {
       const score = Math.min(1.0, absTilt / (this.thresholds.activeTiltRad * 1.5));
       return {
         commandName: "GIRAR_DERECHA",
